@@ -55,6 +55,7 @@ UI_OPTIONS_SOUND,Sound,効果音音量,Sonido,Som
 UI_OPTIONS_VOICE,Voice,音声音量,Voz,Voz
 UI_OPTIONS_LANGUAGE,Language,言語,Idioma,Lingua
 UI_OPTIONS_SAVE_REPLAYS,Save Replays,リプレイを保存する,Guardar repeticiones,Salvar Gravações
+UI_OPTIONS_SHOW_FX,Show Effects Animations,エフェクトアニメーションを表示する,Mostrar efectos de animación,Exibir animações de efeitos
 UI_OPTIONS_DEBUG_ROLLBACK_LOGS,Debug Rollback Logs,ロールバックログをデバッグする,Registro Debug de Rollback,Registro de Debug de Rollback
 UI_OPTIONS_GET_LOGS_PATH,Get Logs Path,ログのパスを取得する,Conseguir Ruta de Registros,Obter Caminho ao registro
 UI_OPTIONS_COPY_CLIPBOARD,Copy to clipboard,コピー,Copiar al portapapeles,Copia para a área de transferência

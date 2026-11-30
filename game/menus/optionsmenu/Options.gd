@@ -50,6 +50,7 @@ func _ready():
 	$CanvasLayer/Options/VersionLabelReadout.text = Global.BATTLE_ENGINE_VERSION
 	update_debug_rollback_log()
 	replay_text_update()
+	show_fx_text_update()
 	var options: Control = $CanvasLayer/Options
 	_options_base_position = options.position
 	_options_base_scale = options.scale
@@ -143,6 +144,8 @@ func _on_ResetButton_pressed():
 		_on_DebugRollbackLogsButton_pressed()
 	if (not Global.replay_logging_enabled):
 		_on_ReplayLogsButton_pressed()
+	if (not Global.effects_animations_enabled):
+		_on_show_fx_button_pressed()
 
 func _on_ReplayLogsButton_pressed():
 	Global.replay_logging_enabled = not Global.replay_logging_enabled
@@ -154,6 +157,16 @@ func replay_text_update():
 	else:
 		$CanvasLayer/Options/ReplayLogsEmpty.text = tr("UI_TRAINING_OFF")
 
+func _on_show_fx_button_pressed():
+	Global.effects_animations_enabled = not Global.effects_animations_enabled
+	show_fx_text_update()
+
+func show_fx_text_update():
+	if (Global.effects_animations_enabled):
+		$CanvasLayer/Options/ShowFXEmpty.text = tr("UI_TRAINING_ON")
+	else:
+		$CanvasLayer/Options/ShowFXEmpty.text = tr("UI_TRAINING_OFF")
+
 func _on_GoBackButton_pressed():
 	get_tree().change_scene_to_file("res://game/menus/mainmenu/MainMenu.tscn")
 	Util.write_to_config_file("SoundOptions", "MainVolume", Main_volume)
@@ -162,9 +175,9 @@ func _on_GoBackButton_pressed():
 	Util.write_to_config_file("SoundOptions", "VoiceVolume", Voice_volume)
 	Util.write_to_config_file("Debug", "DebugRollbackLogsEnabled", DebugRollbackLogsEnabled)
 	Util.write_to_config_file("Visual", "Vsync", (DisplayServer.window_get_vsync_mode() != DisplayServer.VSYNC_DISABLED))
-	#Util.write_to_config_file("Visual", "FullScreenMode", (ProjectSettings.get_setting("display/window/size/fullscreen")))
 	Util.write_to_config_file("Visual", "FullScreenMode", (DisplayServer.window_get_mode()))
 	Util.write_to_config_file("Replay", "ReplayLogsEnabled", Global.replay_logging_enabled)
+	Util.write_to_config_file("Accessibility", "EffectsAnimationsEnabled", Global.effects_animations_enabled)
 
 func _on_MainVolumeMeter_value_changed(value):
 	$CanvasLayer/Options/MainVolumeMeter.value = value
@@ -263,5 +276,6 @@ func load_startup_config():
 	DebugRollbackLogsEnabled = config.get_value("Debug", "DebugRollbackLogsEnabled", false)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if (config.get_value("Visual", "Vsync", true)) else DisplayServer.VSYNC_DISABLED)
 	Global.replay_logging_enabled = config.get_value("Replay", "ReplayLogsEnabled", true)
+	Global.effects_animations_enabled = config.get_value("Accessibility", "EffectsAnimationsEnabled", true)
 	ProjectSettings.set_setting(
 		"display/window/vsync/vsync_mode", (DisplayServer.window_get_vsync_mode() != DisplayServer.VSYNC_DISABLED))

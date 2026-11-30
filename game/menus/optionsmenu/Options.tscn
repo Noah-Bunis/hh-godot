@@ -200,6 +200,24 @@ theme_override_fonts/font = SubResource("1")
 text = "90"
 script = ExtResource("6")
 
+[node name="ShowFXLabel" type="Label" parent="CanvasLayer/Options"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("1")
+text = "UI_OPTIONS_SHOW_FX"
+horizontal_alignment = 2
+
+[node name="ShowFXButton" type="Button" parent="CanvasLayer/Options"]
+layout_mode = 2
+text = "UI_BUTTON_CHANGE"
+
+[node name="ShowFXEmpty" type="Label" parent="CanvasLayer/Options"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("1")
+
 [node name="ReplayLogsLabel" type="Label" parent="CanvasLayer/Options"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -353,6 +371,7 @@ texture = ExtResource("3")
 [connection signal="value_changed" from="CanvasLayer/Options/SoundVolumeMeter" to="CanvasLayer/Options/SoundVolumeNumber" method="_on_SuperMeter_value_changed"]
 [connection signal="value_changed" from="CanvasLayer/Options/VoiceVolumeMeter" to="." method="_on_VoiceVolumeMeter_value_changed"]
 [connection signal="value_changed" from="CanvasLayer/Options/VoiceVolumeMeter" to="CanvasLayer/Options/VoiceVolumeNumber" method="_on_SuperMeter_value_changed"]
+[connection signal="pressed" from="CanvasLayer/Options/ShowFXButton" to="." method="_on_show_fx_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/Options/ReplayLogsButton" to="." method="_on_ReplayLogsButton_pressed"]
 [connection signal="pressed" from="CanvasLayer/Options/DebugRollbackLogsButton" to="." method="_on_DebugRollbackLogsButton_pressed"]
 [connection signal="pressed" from="CanvasLayer/Options/GetLogDirButton" to="." method="_on_GetLogsDirButton_pressed"]

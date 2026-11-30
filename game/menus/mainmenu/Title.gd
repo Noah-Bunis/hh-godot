@@ -27,6 +27,7 @@ func load_startup_config():
 	Global.user_display_name = config.get_value("AccountOptions", "UserDisplayName", "HH Player")
 	Global.ROLLBACK_LOGS_ENABLED = config.get_value("Debug", "DebugRollbackLogsEnabled", false)
 	Global.replay_logging_enabled = config.get_value("Replay", "ReplayLogsEnabled", true)
+	Global.effects_animations_enabled = config.get_value("Accessibility", "EffectsAnimationsEnabled", true)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if (config.get_value("Visual", "Vsync", true)) else DisplayServer.VSYNC_DISABLED)
 	ProjectSettings.set_setting(
 		"display/window/vsync/vsync_mode", (DisplayServer.window_get_vsync_mode() != DisplayServer.VSYNC_DISABLED))
