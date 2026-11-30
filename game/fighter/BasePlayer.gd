@@ -13,6 +13,7 @@ var Hurtbox3
 signal strike_hurt (damage, hitCount, invalid, block, guard)
 
 signal attack_hurt(hitbox_name)
+signal attack_hurt_resolved(hitbox_name, hit_type)
 
 signal combo_exit () # invalid combo
 
@@ -32,6 +33,8 @@ var old_assist_meter: int = 0
 var assist_meter_build_frozen: bool = false
 
 var color_scheme = null
+
+var DEFAULT_Z_INDEX: int = 10
 
 var attackData: Dictionary = {
 	Enums.StKey.attack_type: Enums.AttackType.Strike,
@@ -374,6 +377,15 @@ func hit_stun_update() -> void:
 	if (currentState.get(Enums.StKey.frame, -1) == 0 and currentState.get(Enums.StKey.hitCount, -1) == 0):
 		emit_signal("combo_exit")
 
+func update_z_index(new_index: int) -> void:
+	self.z_index = new_index
+
+func prioritize_z_index() -> void:
+	update_z_index(self.DEFAULT_Z_INDEX)
+
+func deprioritize_z_index() -> void:
+	update_z_index(self.DEFAULT_Z_INDEX - 1)
+
 func setup(playerData:PlayerSetup):
 	self.team = playerData.team
 	currentState[Enums.StKey.leftface] = playerData.left_face
@@ -390,7 +402,7 @@ func setup(playerData:PlayerSetup):
 func state_factory_setup(state_factory):
 	if (fighterState == null):
 		fighterState = PersistentState.new(
-			currentState, state_factory, $NetworkAnimationPlayer)
+			currentState, state_factory, $NetworkAnimationPlayer, self)
 
 func update_left_face(left_face):
 	if (currentState[Enums.StKey.leftfaceOK]):
@@ -786,6 +798,7 @@ func on_attack_hurt(react_type: int, opponent_attack: Dictionary, leftface: bool
 					hit_data["hitType"] = Enums.HitType.Block
 			Enums.Reaction.BurstLockHurt:
 				fighterState.reaction(Enums.Reaction.BurstLockHurt, input_interpreter)
+	emit_signal("attack_hurt_resolved", hitbox_name, hit_data["hitType"])
 	return hit_data
 
 func launcher_hurt(react_type: int, opponent_attack: Dictionary, leftface: bool, attack_leftface: bool, hit_data):
