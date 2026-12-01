@@ -231,6 +231,7 @@ var nakama_socket = null
 var nakama_session: NakamaSession = null
 
 var replay_logging_enabled: bool = true
+var effects_animations_enabled: bool = true
 
 # Training
 var IS_TRAINING: bool = false
