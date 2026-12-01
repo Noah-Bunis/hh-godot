@@ -241,6 +241,18 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = SubResource("2")
 
+[node name="HideHitboxesLabel" type="Label" parent="CanvasLayer/TrainingOptionsMenu"]
+layout_mode = 2
+theme_override_fonts/font = SubResource("2")
+
+[node name="HideHitboxesButton" type="Button" parent="CanvasLayer/TrainingOptionsMenu"]
+layout_mode = 2
+text = "UI_TRAINING_TOGGLE_HITBOXES"
+
+[node name="HideHitboxesNumber" type="Label" parent="CanvasLayer/TrainingOptionsMenu"]
+layout_mode = 2
+theme_override_fonts/font = SubResource("2")
+
 [node name="MoveDataLabel" type="Label" parent="CanvasLayer/TrainingOptionsMenu"]
 layout_mode = 2
 theme_override_fonts/font = SubResource("2")
@@ -328,6 +340,7 @@ theme_override_fonts/font = SubResource("2")
 [connection signal="pressed" from="CanvasLayer/TrainingOptionsMenu/CloseButton" to="CanvasLayer/TrainingOptionsMenu" method="_on_CloseButton_pressed"]
 [connection signal="pressed" from="CanvasLayer/TrainingOptionsMenu/LoadStateButton" to="CanvasLayer/TrainingOptionsMenu" method="_on_LoadStateButton_pressed"]
 [connection signal="pressed" from="CanvasLayer/TrainingOptionsMenu/ChangeControlsButton" to="CanvasLayer/TrainingOptionsMenu" method="_on_ChangeControlsButton_pressed"]
+[connection signal="pressed" from="CanvasLayer/TrainingOptionsMenu/HideHitboxesButton" to="CanvasLayer/TrainingOptionsMenu" method="_on_hide_hitboxes_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/TrainingOptionsMenu/MoveDataButton" to="CanvasLayer/TrainingOptionsMenu" method="_on_MoveDataButton_pressed"]
 [connection signal="pressed" from="CanvasLayer/TrainingOptionsMenu/MoveDataP2Button" to="CanvasLayer/TrainingOptionsMenu" method="_on_MoveDataP2Button_pressed"]
 [connection signal="pressed" from="CanvasLayer/TrainingOptionsMenu/FrameBarButton" to="CanvasLayer/TrainingOptionsMenu" method="_on_FrameBarButton_pressed"]

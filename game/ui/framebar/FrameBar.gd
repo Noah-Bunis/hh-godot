@@ -337,11 +337,12 @@ func _get_event_types(
 	return event_types
 
 func _are_all_hurtboxes_disabled(entity: BasePlayer) -> bool:
-	return (
-		_is_hurtbox_disabled(entity.Hurtbox1)
-		and _is_hurtbox_disabled(entity.Hurtbox2)
-		and _is_hurtbox_disabled(entity.Hurtbox3)
-	)
+	if not _is_hurtbox_disabled(entity.Hurtbox1) \
+	or not  _is_hurtbox_disabled(entity.Hurtbox2):
+		return false
+	if entity is AssistPlayer:
+		return not entity.has_property(Enums.StateProperty.DormantAssist)
+	return _is_hurtbox_disabled(entity.Hurtbox3)
 
 func _has_current_state_hurtbox_data(entity: BasePlayer) -> bool:
 	if entity.fighterState == null or entity.fighterState.state == null:

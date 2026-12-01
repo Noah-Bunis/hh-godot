@@ -130,6 +130,9 @@ func _on_ResetButton_pressed():
 func _on_LoadStateButton_pressed():
 	emit_signal("loadstate")
 
+func _on_hide_hitboxes_button_pressed() -> void:
+	Global.TRAINING_HITBOX_ON = not Global.TRAINING_HITBOX_ON
+
 func _on_FrameBarButton_pressed() -> void:
 	frame_bar_visible = not frame_bar_visible
 	$FrameBarButton.text = tr("UI_TRAINING_ON") if frame_bar_visible else tr("UI_TRAINING_OFF")
